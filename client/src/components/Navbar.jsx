@@ -103,7 +103,7 @@ const Navbar = () => {
   useEffect(() => {
     if (!token || isCompany) return;
     const fetchRewards = () => {
-      fetch('http://localhost:5000/api/reward', {
+      fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/reward`, {
         headers: { 'Authorization': `Bearer ${token}` }
       })
         .then(res => res.json())

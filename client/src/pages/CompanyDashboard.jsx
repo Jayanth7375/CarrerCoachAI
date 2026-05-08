@@ -11,7 +11,7 @@ const CompanyDashboard = () => {
   useEffect(() => {
     const fetchCompanyJobs = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/jobs', {
+        const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/jobs`, {
           headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         if (!res.ok) {

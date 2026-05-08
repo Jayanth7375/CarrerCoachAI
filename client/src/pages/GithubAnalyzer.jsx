@@ -15,7 +15,7 @@ const GithubAnalyzer = () => {
     setLoading(true);
     setAnalysis(null);
     try {
-      const res = await fetch(`http://localhost:5000/api/github?username=${encodeURIComponent(username.trim())}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/github?username=${encodeURIComponent(username.trim())}`, {
         headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
       });
       const data = await res.json();
@@ -23,7 +23,7 @@ const GithubAnalyzer = () => {
       setAnalysis(data);
 
       // Add XP for running a GitHub Audit! (+30 XP)
-      await fetch('http://localhost:5000/api/reward/addXP', {
+      await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/reward/addXP`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

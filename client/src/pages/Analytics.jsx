@@ -6,7 +6,7 @@ const Analytics = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/analytics', {
+    fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/analytics`, {
       headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
     })
       .then(res => res.json())

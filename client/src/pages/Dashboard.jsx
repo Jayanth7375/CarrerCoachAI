@@ -22,7 +22,7 @@ const Dashboard = () => {
   const fetchRecommendedCourses = async (missingSkills) => {
     try {
       setCoursesLoading(true);
-      const res = await fetch('http://localhost:5000/api/courses/recommend', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/courses/recommend`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -44,7 +44,7 @@ const Dashboard = () => {
   const handleStartCourse = async (course) => {
     window.open(course.link, '_blank', 'noopener,noreferrer');
     try {
-      const res = await fetch('http://localhost:5000/api/reward/addXP', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/reward/addXP`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -107,7 +107,7 @@ const Dashboard = () => {
     // Fetch user profile on mount
     const fetchUser = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/me', {
+        const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/me`, {
           headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         const data = await res.json();
@@ -123,7 +123,7 @@ const Dashboard = () => {
     setLoading(true);
     setErrorMsg('');
     try {
-      const res = await fetch('http://localhost:5000/api/recommend', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/recommend`, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
@@ -148,7 +148,7 @@ const Dashboard = () => {
     setLoading(true);
     setActiveTab('roadmap');
     try {
-      const res = await fetch('http://localhost:5000/api/roadmap', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/roadmap`, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
@@ -160,7 +160,7 @@ const Dashboard = () => {
       setRoadmap(data.roadmap);
 
       // Award +50 XP for generating a learning roadmap!
-      await fetch('http://localhost:5000/api/reward/addXP', {
+      await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/reward/addXP`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -392,7 +392,7 @@ const Dashboard = () => {
                         };
                       }
 
-                      const res = await fetch('http://localhost:5000/api/resume', {
+                      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/resume`, {
                         method: 'POST',
                         headers: { 
                           'Content-Type': 'application/json',
@@ -408,7 +408,7 @@ const Dashboard = () => {
                       }
 
                       // Award +30 XP for Resume analysis!
-                      await fetch('http://localhost:5000/api/reward/addXP', {
+                      await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/reward/addXP`, {
                         method: 'POST',
                         headers: {
                           'Content-Type': 'application/json',

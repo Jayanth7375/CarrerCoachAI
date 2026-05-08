@@ -13,7 +13,7 @@ const StepCourses = ({ skill }) => {
   useEffect(() => {
     if (!skill) return;
     setLoading(true);
-    fetch(`http://localhost:5000/api/courses?skill=${encodeURIComponent(skill)}`, {
+    fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/courses?skill=${encodeURIComponent(skill)}`, {
       headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
     })
       .then(res => res.json())
@@ -30,7 +30,7 @@ const StepCourses = ({ skill }) => {
     
     // XP rewarding gamification
     try {
-      const res = await fetch('http://localhost:5000/api/reward/addXP', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/reward/addXP`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

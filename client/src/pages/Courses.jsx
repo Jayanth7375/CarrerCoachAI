@@ -26,7 +26,7 @@ const Courses = () => {
   useEffect(() => {
     const fetchSkills = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/courses/skills', {
+        const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/courses/skills`, {
           headers: {
             'Authorization': `Bearer ${localStorage.getItem('token')}`
           }
@@ -54,7 +54,7 @@ const Courses = () => {
       if (type) queryParams.append('type', type);
       if (sort) queryParams.append('sort', sort);
 
-      const res = await fetch(`http://localhost:5000/api/courses?${queryParams.toString()}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/courses?${queryParams.toString()}`, {
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('token')}`
         }
@@ -85,7 +85,7 @@ const Courses = () => {
 
     // Grant +15 XP automatically via the gamification module!
     try {
-      const res = await fetch('http://localhost:5000/api/reward/addXP', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/reward/addXP`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -111,7 +111,7 @@ const Courses = () => {
 
     // Track user activity for personalized suggestions
     try {
-      await fetch('http://localhost:5000/api/activity', {
+      await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/activity`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -32,7 +32,7 @@ const Interview = () => {
     setAnswer('');
     setTimeRemaining(120);
     try {
-      const res = await fetch('http://localhost:5000/api/interview/question', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/interview/question`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -56,7 +56,7 @@ const Interview = () => {
     setEvaluating(true);
 
     try {
-      const res = await fetch('http://localhost:5000/api/interview/feedback', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/interview/feedback`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -69,7 +69,7 @@ const Interview = () => {
 
       // Add XP based on score! (Score * 10 XP, e.g. 8/10 = 80 XP)
       const earnedXp = (data.score || 5) * 10;
-      await fetch('http://localhost:5000/api/reward/addXP', {
+      await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/reward/addXP`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

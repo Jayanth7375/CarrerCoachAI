@@ -12,7 +12,7 @@ const CandidateMatches = () => {
   useEffect(() => {
     const fetchMatches = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/jobs/matches?jobId=${jobId}`, {
+        const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/jobs/matches?jobId=${jobId}`, {
           headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
 

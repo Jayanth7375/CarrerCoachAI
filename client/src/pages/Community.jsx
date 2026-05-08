@@ -24,7 +24,7 @@ const Community = () => {
 
   const fetchSkillGroups = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/community/skill-groups', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/community/skill-groups`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -39,8 +39,8 @@ const Community = () => {
     setErrorMsg('');
     try {
       const url = groupId 
-        ? `http://localhost:5000/api/community/posts?skill_group_id=${groupId}`
-        : 'http://localhost:5000/api/community/posts';
+        ? `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/community/posts?skill_group_id=${groupId}`
+        : `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/community/posts`;
       const res = await fetch(url, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -72,7 +72,7 @@ const Community = () => {
     setPosting(true);
     setErrorMsg('');
     try {
-      const res = await fetch('http://localhost:5000/api/community/post', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/community/post`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -100,7 +100,7 @@ const Community = () => {
   const fetchComments = async (postId) => {
     setLoadingComments(prev => ({ ...prev, [postId]: true }));
     try {
-      const res = await fetch(`http://localhost:5000/api/community/comments?post_id=${postId}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/community/comments?post_id=${postId}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -130,7 +130,7 @@ const Community = () => {
     if (!commentText.trim()) return;
 
     try {
-      const res = await fetch('http://localhost:5000/api/community/comment', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/community/comment`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

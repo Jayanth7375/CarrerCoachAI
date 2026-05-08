@@ -16,7 +16,7 @@ const CareerPredictor = () => {
     setPrediction(null);
 
     try {
-      const res = await fetch('http://localhost:5000/api/futuristic/career-prediction', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/futuristic/career-prediction`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

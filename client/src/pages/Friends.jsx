@@ -26,7 +26,7 @@ const Friends = () => {
     setLoading(true);
     setErrorMsg('');
     try {
-      const res = await fetch('http://localhost:5000/api/friends/list', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/friends/list`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -45,7 +45,7 @@ const Friends = () => {
 
   const fetchChallenges = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/friends/challenges', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/friends/challenges`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -70,7 +70,7 @@ const Friends = () => {
     setRequestStatus('sending');
     setErrorMsg('');
     try {
-      const res = await fetch('http://localhost:5000/api/friends/request', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/friends/request`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -93,7 +93,7 @@ const Friends = () => {
 
   const handleProcessRequest = async (requestId, action) => {
     try {
-      const res = await fetch('http://localhost:5000/api/friends/accept', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/friends/accept`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -116,7 +116,7 @@ const Friends = () => {
 
     setSendingChallenge(true);
     try {
-      const res = await fetch('http://localhost:5000/api/friends/challenge', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/friends/challenge`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -144,7 +144,7 @@ const Friends = () => {
 
   const handleCompleteChallenge = async (challengeId) => {
     try {
-      const res = await fetch('http://localhost:5000/api/friends/challenges/complete', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/friends/challenges/complete`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

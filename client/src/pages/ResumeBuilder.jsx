@@ -52,7 +52,7 @@ const ResumeBuilder = () => {
     setEmailSent(false);
     setTestEmailUrl(null);
     try {
-      const res = await fetch('http://localhost:5000/api/resume/build', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/resume/build`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -66,7 +66,7 @@ const ResumeBuilder = () => {
       // Automatically send compiled resume to email
       setEmailing(true);
       try {
-        const emailRes = await fetch('http://localhost:5000/api/resume/email', {
+        const emailRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/resume/email`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -88,7 +88,7 @@ const ResumeBuilder = () => {
       }
 
       // Track activity
-      await fetch('http://localhost:5000/api/activity', {
+      await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/activity`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -192,7 +192,7 @@ const ResumeBuilder = () => {
     setTestEmailUrl(null);
 
     try {
-      const res = await fetch('http://localhost:5000/api/resume/email', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/resume/email`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

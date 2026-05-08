@@ -18,7 +18,7 @@ const PredictionDashboard = () => {
       const endpoint = forceRegen ? '/api/learning-behavior/predict' : '/api/learning-behavior';
       const method = forceRegen ? 'POST' : 'GET';
 
-      const res = await fetch(`http://localhost:5000${endpoint}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${endpoint}`, {
         method,
         headers: { 'Authorization': `Bearer ${token}` }
       });

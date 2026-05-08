@@ -13,20 +13,20 @@ const Mentorship = () => {
   const fetchProfileAndData = async () => {
     setLoading(true);
     try {
-      const resMe = await fetch('http://localhost:5000/api/me', {
+      const resMe = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/me`, {
         headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
       });
       const dataMe = await resMe.json();
       setRole(dataMe.role || 'student');
 
       if (dataMe.role === 'mentor') {
-        const resSt = await fetch('http://localhost:5000/api/mentorship/students', {
+        const resSt = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/mentorship/students`, {
           headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         const dataSt = await resSt.json();
         setStudents(dataSt);
       } else {
-        const resMsg = await fetch('http://localhost:5000/api/mentorship/messages', {
+        const resMsg = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/mentorship/messages`, {
           headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         const dataMsg = await resMsg.json();
@@ -47,7 +47,7 @@ const Mentorship = () => {
     const nextRole = role === 'student' ? 'mentor' : 'student';
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:5000/api/mentorship/toggle', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/mentorship/toggle`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -71,7 +71,7 @@ const Mentorship = () => {
 
     setSending(true);
     try {
-      const res = await fetch('http://localhost:5000/api/mentorship/message', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/mentorship/message`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -34,7 +34,7 @@ const Planner = () => {
     setLoading(true);
     setErrorMsg('');
     try {
-      const res = await fetch('http://localhost:5000/api/planner', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/planner`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -55,7 +55,7 @@ const Planner = () => {
 
   const handleToggleComplete = async (taskId, currentCompleted) => {
     try {
-      const res = await fetch('http://localhost:5000/api/planner/complete', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/planner/complete`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -79,7 +79,7 @@ const Planner = () => {
     setGeneratingAI(true);
     setErrorMsg('');
     try {
-      const res = await fetch('http://localhost:5000/api/planner/create', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/planner/create`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -105,7 +105,7 @@ const Planner = () => {
     if (!manualTitle.trim() || !manualStart || !manualEnd) return;
 
     try {
-      const res = await fetch('http://localhost:5000/api/planner/create', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/planner/create`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -137,7 +137,7 @@ const Planner = () => {
     if (!deadlineTitle.trim() || !deadlineDue) return;
 
     try {
-      const res = await fetch('http://localhost:5000/api/planner/create', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/planner/create`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

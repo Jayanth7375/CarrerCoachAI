@@ -21,7 +21,7 @@ const LearningInsights = () => {
         const token = localStorage.getItem('token');
         
         // 1. Fetch study plans to count total and completed tasks
-        const plannerRes = await fetch('http://localhost:5000/api/planner', {
+        const plannerRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/planner`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const plannerData = await plannerRes.json();
@@ -33,13 +33,13 @@ const LearningInsights = () => {
         const completed = studyPlans.filter(p => p.completed).length;
 
         // 2. Fetch rewards for XP, Streak and Level
-        const rewardsRes = await fetch('http://localhost:5000/api/reward', {
+        const rewardsRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/reward`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const rewardsData = await rewardsRes.json();
         
         // 3. Fetch predictions (checks cached scores as well)
-        const predictionRes = await fetch('http://localhost:5000/api/learning-behavior', {
+        const predictionRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/learning-behavior`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const predictionData = await predictionRes.json();

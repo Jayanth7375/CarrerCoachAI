@@ -32,7 +32,7 @@ const Contest = () => {
     setErrorMsg('');
     setEvalResult(null);
     try {
-      const res = await fetch('http://localhost:5000/api/challenges/daily', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/challenges/daily`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -56,7 +56,7 @@ const Contest = () => {
     setErrorMsg('');
     setEvalResult(null);
     try {
-      const res = await fetch('http://localhost:5000/api/challenges/weekly', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/challenges/weekly`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -139,7 +139,7 @@ const Contest = () => {
     setEvalResult(null);
     setErrorMsg('');
     try {
-      const res = await fetch('http://localhost:5000/api/challenges/submit', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/challenges/submit`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

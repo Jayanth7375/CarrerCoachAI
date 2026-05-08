@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-background: #030303;
+  --color-foreground: #f1f5f9;
+  --color-card: #09090b;
+  --color-card-foreground: #f1f5f9;
+  --color-popover: #030303;
+  --color-popover-foreground: #f1f5f9;
+  --color-primary: #ff7a00;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #111111;
+  --color-secondary-foreground: #f1f5f9;
+  --color-muted: #111111;
+  --color-muted-foreground: #94a3b8;
+  --color-accent: #111111;
+  --color-accent-foreground: #f1f5f9;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #f8fafc;
+  --color-border: #1a1a1a;
+  --color-input: #1a1a1a;
+  --color-ring: #cbd5e1;
+}
+
+@layer base {
+  body {
+    @apply bg-[#030303] text-slate-100 antialiased;
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@utility glass {
+  @apply bg-white/5 backdrop-blur-md border border-white/10;
+}
+
+@utility glass-card {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-xl;
+}
+
+/* Custom scrollbar for dark mode */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+  opacity: 0; /* Ensures it's hidden before animation starts */
+}

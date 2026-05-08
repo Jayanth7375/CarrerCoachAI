@@ -1,0 +1,44 @@
+# dependencies
+node_modules/
+
+# production
+dist/
+build/
+
+# environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# editor files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# prisma
+prisma/generated/
+
+# cache
+.cache/
+.parcel-cache/
+
+# vercel
+.vercel/
+
+# uploads
+uploads/
+
+# misc
+*.pem
